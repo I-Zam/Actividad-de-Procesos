@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesamiento de Materiales - Herramienta Interactiva</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🔧 Procesamiento de Materiales</h1>
+                <p>Explora los procesos de transformación de 5 familias de materiales</p>
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN PRINCIPAL -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" onclick="switchView('mapa-mental')">📊 Mapa Mental</button>
+            <button class="nav-btn" onclick="switchView('quiz')">❓ Quiz</button>
+            <button class="nav-btn" onclick="switchView('comparacion')">⚖️ Comparación</button>
+        </nav>
+
+        <!-- VISTA: MAPA MENTAL -->
+        <div id="mapa-mental" class="view active">
+            <div class="mapa-container">
+                <div class="familias-grid">
+                    <div class="familia-card" onclick="selectFamilia('metales')">
+                        <div class="familia-icon">⚙️</div>
+                        <h3>Metales</h3>
+                        <p>10 procesos</p>
+                    </div>
+                    <div class="familia-card" onclick="selectFamilia('ceramicos')">
+                        <div class="familia-icon">🏺</div>
+                        <h3>Cerámicos</h3>
+                        <p>9 procesos</p>
+                    </div>
+                    <div class="familia-card" onclick="selectFamilia('polimeros')">
+                        <div class="familia-icon">🧬</div>
+                        <h3>Polímeros</h3>
+                        <p>6 procesos</p>
+                    </div>
+                    <div class="familia-card" onclick="selectFamilia('compuestos')">
+                        <div class="familia-icon">🔗</div>
+                        <h3>Compuestos</h3>
+                        <p>5 procesos</p>
+                    </div>
+                    <div class="familia-card" onclick="selectFamilia('aditiva')">
+                        <div class="familia-icon">🖨️</div>
+                        <h3>Manufactura Aditiva</h3>
+                        <p>5 procesos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="procesos-panel" class="procesos-panel" style="display:none;">
+                <button class="btn-close" onclick="closeProcesosPanel()">✕</button>
+                <div id="procesos-list" class="procesos-list"></div>
+            </div>
+
+            <div id="proceso-detail" class="proceso-detail" style="display:none;">
+                <button class="btn-close" onclick="closeProcesoDetail()">✕</button>
+                <div id="detail-content" class="detail-content"></div>
+            </div>
+        </div>
+
+        <!-- VISTA: QUIZ -->
+        <div id="quiz" class="view">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h2>Quiz Interactivo</h2>
+                    <p id="quiz-progress">Pregunta 1 de 10</p>
+                </div>
+
+                <div id="quiz-content" class="quiz-content">
+                    <p style="text-align:center; color:#999;">Haz clic en "Comenzar" para empezar</p>
+                </div>
+
+                <div class="quiz-buttons">
+                    <button class="btn btn-primary" onclick="startQuiz()">▶️ Comenzar</button>
+                    <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Reiniciar</button>
+                </div>
+
+                <div id="quiz-score" class="quiz-score" style="display:none;">
+                    <h3>Tu Puntuación</h3>
+                    <p id="score-text"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA: COMPARACIÓN -->
+        <div id="comparacion" class="view">
+            <div class="comparacion-container">
+                <h2>Compara Dos Procesos</h2>
+                
+                <div class="comparacion-selectors">
+                    <div class="selector-group">
+                        <label>Proceso 1:</label>
+                        <select id="proceso1-select" onchange="updateComparacion()">
+                            <option value="">Selecciona un proceso</option>
+                        </select>
+                    </div>
+                    <div class="selector-group">
+                        <label>Proceso 2:</label>
+                        <select id="proceso2-select" onchange="updateComparacion()">
+                            <option value="">Selecciona un proceso</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="comparacion-result" class="comparacion-result" style="display:none;">
+                    <table class="comparacion-table">
+                        <thead>
+                            <tr>
+                                <th>Criterio</th>
+                                <th id="comp-header1"></th>
+                                <th id="comp-header2"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparacion-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
